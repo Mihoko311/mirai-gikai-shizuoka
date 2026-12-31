@@ -32,4 +32,13 @@ test("every record has an official source URL and worded result", () => {
     assert.ok(q.topics.length >= 1);
   }
   assert.equal(new Set(seed.bills.map((b) => b.id)).size, seed.bills.length);
+  // 総括質問は会期ごとに sort_order が1から連番であること
+  // （欠けるとデプロイ時の投入で失敗し、旧版が表示され続けるため）。
+  for (const s of seed.sessions) {
+    const orders = seed.general_questions
+      .filter((q) => q.session_id === s.id)
+      .map((q) => q.sort_order)
+      .sort((a, b) => a - b);
+    assert.deepEqual(orders, orders.map((_, i) => i + 1));
+  }
 });

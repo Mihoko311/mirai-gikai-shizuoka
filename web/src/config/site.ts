@@ -10,5 +10,5 @@ export const HERO_IMAGE_PATH = "/images/hero-shizuoka.webp";
 export const HERO_IS_AI_GENERATED = true;
 export const HERO_IMAGE_ALT =
   "乙川とあま城、桜を望む静岡市らしい風景のイラスト";
-export const LAST_UPDATED = "2026-12-24";
-export const NEXT_UPDATE = "2026-12-31";
+export const LAST_UPDATED = "2026-12-31";
+export const NEXT_UPDATE = "2027-01-07";
